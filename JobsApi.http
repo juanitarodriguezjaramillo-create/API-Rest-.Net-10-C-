@@ -1,0 +1,10 @@
+@url = http://localhost:5000/api/jobs
+
+### 1. listar todos los empleados
+GET {{url}}
+
+### 2. Ver un empleo
+GET {{URL}}/1
+
+### 3. empleo que no existe (debe responder 404)
+GET {{url}}//999
