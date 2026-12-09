@@ -26,3 +26,10 @@ C:\Users\juani\OneDrive\Desktop\JobsApi\obj\Debug\net10.0\JobsApi.pdb
 C:\Users\juani\OneDrive\Desktop\JobsApi\obj\Debug\net10.0\JobsApi.genruntimeconfig.cache
 C:\Users\juani\OneDrive\Desktop\JobsApi\obj\Debug\net10.0\ref\JobsApi.dll
 C:\Users\juani\OneDrive\Desktop\JobsApi\bin\Debug\net10.0\JobsApi.exe
+C:\Users\juani\OneDrive\Desktop\JobsApi\bin\Debug\net10.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\juani\OneDrive\Desktop\JobsApi\bin\Debug\net10.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\juani\OneDrive\Desktop\JobsApi\bin\Debug\net10.0\Npgsql.dll
+C:\Users\juani\OneDrive\Desktop\JobsApi\bin\Debug\net10.0\System.Diagnostics.DiagnosticSource.dll
+C:\Users\juani\OneDrive\Desktop\JobsApi\obj\Debug\net10.0\JobsApi.csproj.AssemblyReference.cache
+C:\Users\juani\OneDrive\Desktop\JobsApi\obj\Debug\net10.0\JobsApi.sourcelink.json
+C:\Users\juani\OneDrive\Desktop\JobsApi\obj\Debug\net10.0\JobsApi.csproj.Up2Date
