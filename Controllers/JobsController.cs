@@ -1,4 +1,5 @@
 using JobsApi.Models;
+using JobsApi.Repositories;
 using Microsoft.AspNetCore.Mvc;
 
 namespace JobsApi.Controllers;
@@ -7,100 +8,52 @@ namespace JobsApi.Controllers;
 [Route("api/jobs")]
 public class JobsController : ControllerBase
 {
-    // CHECKPOINT 1: datos fijos escritos en el código. Todavía no hay base de datos.
-    private static readonly List<Job> Jobs =
-    [
-        new Job
-        {
-            Id = 1,
-            Title = "Senior React Developer",
-            Type = "Full-time",
-            Description = "Buscamos un desarrollador front-end con experiencia en React.",
-            Location = "Boston, MA",
-            Salary = "$70k - $80k",
-            Company = new Company
-            {
-                Name = "NewTek",
-                ContactEmail = "contact@teksolution.com",
-                ContactPhone = "555-555-5555"
-            }
-        },
-        new Job
-        {
-            Id = 2,
-            Title = "Front-end Engineer (React & Redux)",
-            Type = "Full-time",
-            Description = "Únete a nuestro equipo en Miami, FL.",
-            Location = "Miami, FL",
-            Salary = "$70k - $80k",
-            Company = new Company
-            {
-                Name = "Veneer Solutions",
-                ContactEmail = "contact@loremipsum.com",
-                ContactPhone = "555-555-5555"
-            }
-        },
-        new Job
-        {
-            Id = 3,
-            Title = "React.js Dev",
-            Type = "Part-time",
-            Description = "Proyectos interesantes en Brooklyn, NY.",
-            Location = "Brooklyn, NY",
-            Salary = "$60k - $70k",
-            Company = new Company
-            {
-                Name = "Dolor Cloud",
-                ContactEmail = "contact@dolorcloud.com",
-                ContactPhone = "555-555-5555"
-            }
-        }
-    ];
-    private static int _nextId = 4;
+    private readonly JobRepository _repository;
 
-    // GET: api/jobs
+    public JobsController(JobRepository repository)
+    {
+        _repository = repository;
+    }
+
     [HttpGet]
-    public IActionResult GetAll(
-       [FromQuery(Name = "_page")] int page = 1,
-       [FromQuery(Name = "__perPage")] int perPage = 10)
+    public async Task<IActionResult> GetAll(
+        [FromQuery(Name = "_page")] int page = 1,
+        [FromQuery(Name = "_per_page")] int perPage = 10,
+        [FromQuery(Name = "_limit")] int? limit = null)
     {
-            var pageJobs = Jobs.Skip((page - 1) * perPage).Take(perPage);
-            return Ok(new{ data = pageJobs});
-        }
+        if (page < 1) page = 1;
+        if (limit is > 0) perPage = limit.Value;
+        else if (perPage < 1) perPage = 10;
 
-    // GET: api/jobs/1
+        var jobs = await _repository.GetAllAsync(page, perPage);
+        return Ok(new { data = jobs });
+    }
+
     [HttpGet("{id:int}")]
-    public IActionResult GetById(int id)
+    public async Task<IActionResult> GetById(int id)
     {
-        var job = Jobs.Find(j => j.Id == id);
+        var job = await _repository.GetByIdAsync(id);
         return job is null ? NotFound() : Ok(job);
     }
-    //POST: api/jobs
+
     [HttpPost]
-    public IActionResult Create(Job job)
+    public async Task<IActionResult> Create(Job job)
     {
-        job.Id = _nextId++;
-        Jobs.Add(job);
-        return CreatedAtAction(nameof(GetById), new { id = job.Id }, job); //201
-}
-
-//PUT: api/jobs/1
-    [HttpPut("{id:int}")]
-    public IActionResult Update(int id, Job job)
-    {
-        var index = Jobs.FindIndex(j => j.Id == id);
-        if (index == -1) return NotFound();
-
-        job.Id = id; 
-        Jobs[index] = job;
-        return Ok(job);
+        var created = await _repository.CreateAsync(job);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 
-    //DELETE: api/jobs/1
-    [HttpDelete("{id:int}")]
-    public IActionResult Delete(int id)
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> Update(int id, Job job)
     {
-        var removed = Jobs.RemoveAll(j => j.Id == id);
-        return removed == 0 ? NotFound() : NoContent(); //204 o 404
+        var updated = await _repository.UpdateAsync(id, job);
+        return updated ? Ok(job) : NotFound();
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var deleted = await _repository.DeleteAsync(id);
+        return deleted ? NoContent() : NotFound();
     }
 }

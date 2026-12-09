@@ -1,12 +1,9 @@
-using System.ComponentModel.DataAnnotations;
 namespace JobsApi.Models;
 
 public class Company
 {
-    [Required]
-    public string Name { get; set; } = "";
-    public string? Description { get; set; } = "";
-    [Required]
-    public string ContactEmail { get; set; } = "";
-    public string? ContactPhone { get; set; } = "";
+    public string Name { get; set; } = string.Empty;
+    public string? Description { get; set; }
+    public string ContactEmail { get; set; } = string.Empty;
+    public string? ContactPhone { get; set; }
 }
